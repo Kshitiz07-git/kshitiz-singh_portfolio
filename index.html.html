@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Kshitiz Singh, B.Tech Internet of Things student.">
+  <title>Kshitiz Singh | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #eef3ff;
+      --muted: #a7b3ca;
+      --accent: #71e3c0;
+      --accent-2: #8ca7ff;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(85,111,211,.18), transparent 32%), var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; list-style: none; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 50px; padding: 85px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; font-size: .76rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.04; letter-spacing: -.065em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 12px; font-weight: 750; transition: transform .2s, opacity .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .primary { color: #07131a; background: var(--accent); }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .hero-card { background: linear-gradient(145deg, rgba(113,227,192,.13), rgba(140,167,255,.10)); border: 1px solid var(--line); border-radius: 28px; padding: 30px; box-shadow: var(--shadow); }
+    .avatar { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #081321; font-size: 2.3rem; font-weight: 900; margin-bottom: 24px; }
+    .hero-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .hero-card p { font-size: .93rem; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .fact { padding: 13px; background: rgba(7,13,27,.35); border: 1px solid var(--line); border-radius: 14px; }
+    .fact strong { display: block; color: var(--accent); font-size: 1.15rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 76px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.04em; margin-top: 8px; }
+    .section-heading p { color: var(--muted); margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel, .project, .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .panel p { color: var(--muted); }
+    .details { display: grid; gap: 14px; }
+    .detail { display: flex; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .detail:last-child { border: 0; padding: 0; }
+    .detail span:first-child { color: var(--muted); }
+    .detail span:last-child { text-align: right; font-weight: 650; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { text-align: center; color: var(--text); font-weight: 700; }
+    .skill small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 235px; }
+    .project .tag { color: var(--accent); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .project h3 { font-size: 1.25rem; margin: 12px 0 8px; }
+    .project p { color: var(--muted); flex: 1; }
+    .project .stack { color: #c5d0e7; font-size: .85rem; margin-top: 18px; }
+    .achievement { display: flex; align-items: flex-start; gap: 16px; }
+    .achievement-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 13px; background: rgba(113,227,192,.12); color: var(--accent); font-size: 1.2rem; }
+    .achievement p { color: var(--muted); }
+    .contact-box { background: linear-gradient(120deg, rgba(113,227,192,.12), rgba(140,167,255,.12)); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .contact-box p { color: var(--muted); margin-top: 8px; }
+    footer { padding: 28px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav-links { gap: 14px; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 65px 0; gap: 35px; }
+      .hero-card { max-width: 500px; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 440px) {
+      .container { width: min(100% - 28px, 1100px); }
+      nav { min-height: 64px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 10px 0; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px; }
+      .detail { flex-direction: column; gap: 2px; }
+      .detail span:last-child { text-align: left; }
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+      .contact-box { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">KS<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">B.Tech IoT Student · 2025 Batch</div>
+        <h1>Hi, I'm<br><span>Kshitiz Singh.</span></h1>
+        <p>
+          An Internet of Things student interested in building practical technology
+          solutions through embedded systems, programming, and connected devices.
+          I enjoy learning by turning ideas into working projects.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">KS</div>
+        <h2>IoT & Embedded Systems Learner</h2>
+        <p>Madhav Institute of Technology & Science, Gwalior</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>IoT</strong><small>Branch</small></div>
+          <div class="fact"><strong>2025</strong><small>Batch</small></div>
+          <div class="fact"><strong>ESP32</strong><small>Project platform</small></div>
+          <div class="fact"><strong>Build</strong><small>Learn · Create · Improve</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A little about me</div>
+          <h2>About Me</h2>
+          <p>Curious about technology, focused on learning, and motivated to build useful things.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am pursuing a Bachelor of Technology in Internet of Things (IoT).
+              My interests include microcontrollers, sensors, embedded programming,
+              data structures, and IoT-based automation. I am currently developing
+              my practical skills through coursework and hands-on projects.
+            </p>
+          </div>
+          <div class="panel details">
+            <div class="detail"><span>Name</span><span>Kshitiz Singh</span></div>
+            <div class="detail"><span>College</span><span>MITS, Gwalior</span></div>
+            <div class="detail"><span>Branch</span><span>B.Tech – Internet of Things</span></div>
+            <div class="detail"><span>Batch</span><span>2025</span></div>
+            <div class="detail"><span>Current year</span><span>2nd Year</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What I'm learning</div>
+          <h2>Technical Skills</h2>
+          <p>Technologies and tools I have been learning or using in academic work.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill">C / C++<small>Programming</small></div>
+          <div class="skill">Python<small>Programming</small></div>
+          <div class="skill">HTML & CSS<small>Web development</small></div>
+          <div class="skill">Arduino IDE<small>Embedded development</small></div>
+          <div class="skill">ESP32<small>Microcontrollers</small></div>
+          <div class="skill">IoT Concepts<small>Sensors & connectivity</small></div>
+          <div class="skill">Data Structures<small>Problem solving</small></div>
+          <div class="skill">Git / GitHub<small>Add if applicable</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Things I've worked on</div>
+          <h2>Featured Projects</h2>
+          <p>A selection of academic and hands-on work.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project">
+            <div class="tag">IoT · Embedded Systems</div>
+            <h3>Smart Water Garbage Collecting Boat</h3>
+            <p>
+              An IoT-based prototype designed to detect floating waste and move it
+              toward a collection area using an ultrasonic sensor, ESP32, motor
+              driver, and conveyor mechanism.
+            </p>
+            <div class="stack">ESP32 · Ultrasonic Sensor · L298N · Servo · Arduino IDE</div>
+          </article>
+          <article class="project">
+            <div class="tag">Web · Python</div>
+            <h3>Smart Boat Monitoring Dashboard</h3>
+            <p>
+              A dashboard concept for monitoring ultrasonic sensor readings and
+              conveyor-belt status, with a focus on displaying live project data.
+            </p>
+            <div class="stack">HTML · CSS · Python · Flask (in development)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Milestones</div>
+          <h2>Achievements & Activities</h2>
+          <p>Add verified awards, certifications, workshops, and academic milestones here.</p>
+        </div>
+        <div class="panel achievement">
+          <div class="achievement-icon">✦</div>
+          <div>
+            <h3>Academic Project Development</h3>
+            <p>Working on an ESP32-based smart water garbage collection prototype as part of hands-on IoT learning.</p>
+          </div>
+        </div>
+        <!-- Replace or add achievement blocks here when you have awards/certifications. -->
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">Let's connect</div>
+            <h2>Have a project or opportunity in mind?</h2>
+            <p>Feel free to reach out. I'd be happy to connect and learn together.</p>
+          </div>
+          <!-- Replace the placeholder email address below with your real email. -->
+          <a class="btn primary" href="mailto:kshitizsingg48@gmail.com">kshitizsingg48@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Kshitiz Singh. All rights reserved.</span>
+      <span>Designed with HTML & CSS</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
